@@ -1,20 +1,21 @@
 # ROCANDROLL
 
-A Digital Audio Workstation (DAW) backend built in Roc, providing command-line and terminal user interface tools for audio recording and playback using PipeWire.
+A Digital Audio Workstation (DAW) backend built in Roc, providing command-line tools for audio recording, playback, and effects processing using PipeWire. Designed as a foundation for future TUI and GUI interfaces.
 
 ## Features
 
 - **Audio Recording**: Record microphone input to WAV files
 - **Audio Playback**: Play WAV audio files
+- **Audio Effects**: Apply hall reverb to audio files during playback
 - **Device Listing**: Display available audio devices
-- **CLI Interface**: Simple command-line operations
-- **TUI Interface**: Interactive terminal menu for easy navigation
-- **PipeWire Integration**: Leverages PipeWire for audio processing
+- **CLI Interface**: Command-line operations for all functionality
+- **PipeWire Backend**: Uses PipeWire for all audio I/O and processing
+- **Extensible Architecture**: Built as a backend for future TUI/GUI interfaces
 
 ## Requirements
 
 - [Roc](https://roc-lang.org/) (latest version)
-- [PipeWire](https://pipewire.org/) (for audio functionality)
+- [PipeWire](https://pipewire.org/) with pw-cat tool (for audio file I/O and processing)
 - Linux environment with ALSA/PulseAudio compatibility
 
 ## Installation
@@ -31,22 +32,16 @@ A Digital Audio Workstation (DAW) backend built in Roc, providing command-line a
    ```
 
 3. Clone or download the project files:
-   - `main.roc` - CLI application
-   - `PipeWire.roc` - Audio functionality module
-   - `tui.roc` - Terminal UI application
+    - `main.roc` - CLI application
+    - `PipeWire.roc` - Audio I/O and processing module
+    - `effects/reverb.roc` - Audio effects implementations
 
 ## Building
 
-### CLI Version
 ```bash
 roc build main.roc
 # Or run directly:
 roc run main.roc -- help
-```
-
-### TUI Version
-```bash
-roc run tui.roc
 ```
 
 ## Usage
@@ -63,6 +58,7 @@ roc run main.roc [command]
 - `record` - Record 5 seconds of microphone input to `/tmp/daw_recording.wav`
 - `record <filename>` - Record 10 seconds to specified file
 - `play <filename>` - Play the specified audio file
+- `reverb <filename>` - Play the specified audio file with hall reverb applied
 - `devices` - List available audio sources and sinks
 - `help` - Show help information
 
@@ -78,35 +74,26 @@ roc run main.roc record my_recording.wav
 # Play audio
 roc run main.roc play test.wav
 
+# Play with reverb
+roc run main.roc reverb test.wav
+
 # List devices
 roc run main.roc devices
 ```
 
-### Terminal User Interface
+### Future Interfaces
 
-The TUI provides an interactive menu:
-
-```bash
-roc run tui.roc
-```
-
-Navigate using:
-- Arrow keys (↑/↓) or j/k keys for menu navigation
-- Enter to select an option
-- Escape to exit
-- 'd' to toggle debug overlay
-
-The TUI will prompt for filenames when recording to a custom file or playing audio.
+A Terminal User Interface (TUI) is planned for future development, providing an interactive menu for easier access to all features.
 
 ## Architecture
 
 The project is structured with separation of concerns:
 
-- `main.roc` - Main CLI application logic
-- `PipeWire.roc` - Audio operations module (record, play, device listing)
-- `tui.roc` - Terminal user interface using ANSI escape sequences
+- `main.roc` - Main CLI application logic and command parsing
+- `PipeWire.roc` - Audio I/O operations module (record, play, device listing, file reading/writing)
+- `effects/reverb.roc` - Audio effects processing (hall reverb implementation)
 
-This modular design allows for easy extension and reuse of audio functionality.
+This modular design allows for easy extension and reuse of audio functionality. All audio processing is done in-house without external dependencies beyond PipeWire for I/O. The architecture is designed to support future TUI and GUI interfaces.
 
 ## Audio Configuration
 
@@ -122,8 +109,10 @@ This is an experimental project built with Roc. Contributions are welcome! The c
 
 - Roc's platform architecture
 - Functional programming patterns
-- Terminal UI development
 - Audio system integration
+- Real-time audio processing algorithms
+
+Future development will include TUI and GUI interfaces.
 
 ## License
 
