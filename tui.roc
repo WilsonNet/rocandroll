@@ -170,7 +170,7 @@ parse_input = |input|
         Action(Escape) -> EscapePressed
         Ctrl C -> Exit
         Upper letter -> InputChar(ANSI.lower_to_str(letter))
-        Symbol Backspace -> Backspace
+        Ctrl H -> Backspace
         _ -> Nothing
 
 MenuOption : [RecordDefault, RecordToFile, PlayFile, ListDevices, ShowHelp, Quit]
